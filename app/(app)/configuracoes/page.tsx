@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Building2, ChevronRight, Palette, ShieldCheck, Users } from "lucide-react";
+import { Building2, ChevronRight, Palette, ShieldCheck, Users, UserPlus } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -121,6 +121,24 @@ export default async function ConfiguracoesPage() {
           </CardContent>
         </Card>
       </div>
+
+      <Link
+        href="/configuracoes/equipe"
+        className="mt-4 group flex items-center justify-between rounded-xl border border-border bg-card p-5 transition-colors hover:border-secondary/40 hover:bg-accent/40"
+      >
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            <UserPlus className="h-5 w-5" />
+          </div>
+          <div>
+            <div className="font-semibold">Equipe & permissões</div>
+            <div className="text-xs text-muted-foreground">
+              Convide colaboradores por e-mail e defina o perfil de cada um.
+            </div>
+          </div>
+        </div>
+        <ChevronRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+      </Link>
 
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         {grupos.map((g) => (

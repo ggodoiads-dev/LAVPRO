@@ -754,6 +754,63 @@ export async function isSuperadminUser(): Promise<boolean> {
   return requireSuperadmin();
 }
 
+// ---------------- Equipe (memberships) ----------------
+export interface MembershipDetalhado {
+  id: string;
+  tenant_id: string;
+  user_id: string;
+  perfil: string;
+  ativo: boolean;
+  updated_at: string;
+  profile_nome: string | null;
+  profile_email: string | null;
+}
+
+export async function listMembershipsDoTenant(): Promise<MembershipDetalhado[]> {
+  const supabase = createServerSupabase();
+  const tid = await tenantId();
+  if (!supabase || !tid) {
+    return [
+      {
+        id: "demo-m1",
+        tenant_id: "demo-tenant",
+        user_id: "demo-u1",
+        perfil: "proprietario",
+        ativo: true,
+        updated_at: new Date().toISOString(),
+        profile_nome: "Demo Operador",
+        profile_email: "demo@lavpro.local",
+      },
+    ];
+  }
+  const { data } = await supabase
+    .from("memberships")
+    .select("id, tenant_id, user_id, perfil, ativo, updated_at, profiles(nome, email)")
+    .eq("tenant_id", tid)
+    .order("updated_at", { ascending: false });
+
+  type Row = {
+    id: string;
+    tenant_id: string;
+    user_id: string;
+    perfil: string;
+    ativo: boolean;
+    updated_at: string;
+    profiles: { nome: string | null; email: string | null } | null;
+  };
+
+  return ((data as Row[] | null) ?? []).map((r) => ({
+    id: r.id,
+    tenant_id: r.tenant_id,
+    user_id: r.user_id,
+    perfil: r.perfil,
+    ativo: r.ativo,
+    updated_at: r.updated_at,
+    profile_nome: r.profiles?.nome ?? null,
+    profile_email: r.profiles?.email ?? null,
+  }));
+}
+
 // =========================================================
 // FASE 5 ─ Inteligência & automação
 // =========================================================

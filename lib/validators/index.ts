@@ -177,6 +177,32 @@ export const pontosRegraSchema = z.object({
 });
 export type PontosRegraInput = z.infer<typeof pontosRegraSchema>;
 
+// -------------------- Convite / Equipe --------------------
+export const conviteSchema = z.object({
+  email: z.string().email("E-mail inválido"),
+  nome: z.string().min(2).max(120).optional().or(z.literal("").transform(() => undefined)),
+  perfil: z.enum([
+    "proprietario",
+    "gerente",
+    "recepcao",
+    "operacional",
+    "financeiro",
+  ]),
+});
+export type ConviteInput = z.infer<typeof conviteSchema>;
+
+export const atualizarMembershipSchema = z.object({
+  membership_id: z.string().uuid(),
+  perfil: z.enum([
+    "proprietario",
+    "gerente",
+    "recepcao",
+    "operacional",
+    "financeiro",
+  ]),
+});
+export type AtualizarMembershipInput = z.infer<typeof atualizarMembershipSchema>;
+
 // -------------------- Campanhas --------------------
 export const campanhaEditSchema = z.object({
   id: z.string().uuid(),
